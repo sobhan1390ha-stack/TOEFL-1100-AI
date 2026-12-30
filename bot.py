@@ -141,7 +141,7 @@ def callback_handler(call):
     if data == "help_msg":
         bot.edit_message_text(
             "📚 راهنما:\n\n"
-            "۱️⃣ «لغات 1100»: لغات ضروری تافل رو یاد بگیر.\n"
+            "۱️⃣ «لغات ۱۱۰۰»: لغات ضروری تافل رو یاد بگیر.\n"
             "۲️⃣ «پرسش از هوش مصنوعی»: هر سوالی داری بپرس.\n\n"
             "مثال: «معنی voracious چیه؟» یا «گرامر present perfect رو توضیح بده»",
             chat_id=chat_id, message_id=msg_id, reply_markup=main_menu()
@@ -189,7 +189,7 @@ def callback_handler(call):
             f"1. {item['sentences'][0]}\n"
             f"2. {item['sentences'][1]}"
         )
-        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, reply_markup=word_menu(ch, idx))
+        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, parse_mode='Markdown', reply_markup=word_menu(ch, idx))
         bot.answer_callback_query(call.id)
         return
 
@@ -202,7 +202,7 @@ def handle_ai(message):
     text = message.text.strip()
     thinking_msg = bot.reply_to(message, "🤔 در حال فکر کردن...")
     response = ask_ai(text)
-    bot.edit_message_text(response, chat_id=chat_id, message_id=thinking_msg.message_id)
+    bot.edit_message_text(response, chat_id=chat_id, message_id=thinking_msg.message_id, parse_mode='Markdown')
 
 if __name__ == "__main__":
     threading.Thread(target=run_flask).start()
