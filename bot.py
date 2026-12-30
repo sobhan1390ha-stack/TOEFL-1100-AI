@@ -92,6 +92,24 @@ def word_menu(ch, idx):
     return kb
 
 # ==========================================================
+# 📌 تابع کمکی برای ویرایش پیام (با نادیده گرفتن خطای not modified)
+# ==========================================================
+def safe_edit(chat_id, message_id, text, reply_markup=None, parse_mode=None):
+    try:
+        bot.edit_message_text(
+            text,
+            chat_id=chat_id,
+            message_id=message_id,
+            reply_markup=reply_markup,
+            parse_mode=parse_mode
+        )
+    except Exception as e:
+        if "message is not modified" in str(e):
+            pass
+        else:
+            print(f"Edit error: {e}")
+
+# ==========================================================
 # 📌 هندلرها
 # ==========================================================
 @bot.message_handler(commands=['start', 'help'])
@@ -115,33 +133,32 @@ def callback_handler(call):
         return
 
     if data == "back_main":
-        bot.edit_message_text("منوی اصلی:", chat_id=chat_id, message_id=msg_id, reply_markup=main_menu())
+        safe_edit(chat_id, msg_id, "منوی اصلی:", main_menu())
         return
 
     if data == "help_msg":
-        bot.edit_message_text(
+        safe_edit(chat_id, msg_id,
             "📚 راهنما:\n\n"
-            "۱️⃣ «لغات ۱۱۰۰»: لغات ضروری تافل رو یاد بگیر.\n"
+            "۱️⃣ «لغات 1100»: لغات ضروری تافل رو یاد بگیر.\n"
             "۲️⃣ «پرسش از هوش مصنوعی»: هر سوالی داری بپرس.\n\n"
             "در بخش لغات:\n"
             "• «🔑 دیدن معنی لغت»: معنی فارسی لغت رو نشون می‌ده.\n"
             "• «📖 دیدن معنی جمله‌ها»: ترجمه فارسی ۳ جمله رو نشون می‌ده.",
-            chat_id=chat_id, message_id=msg_id, reply_markup=main_menu()
+            main_menu()
         )
         bot.answer_callback_query(call.id)
         return
 
     if data == "toefl_menu":
-        bot.edit_message_text("یک درس رو انتخاب کن:", chat_id=chat_id, message_id=msg_id, reply_markup=toefl_menu())
+        safe_edit(chat_id, msg_id, "یک درس رو انتخاب کن:", toefl_menu())
         bot.answer_callback_query(call.id)
         return
 
     if data == "ai_mode":
-        bot.edit_message_text(
+        safe_edit(chat_id, msg_id,
             "🤖 حالت هوش مصنوعی فعال شد!\n\n"
             "هر سوالی داری بپرس (فارسی یا انگلیسی):",
-            chat_id=chat_id, message_id=msg_id,
-            reply_markup=InlineKeyboardMarkup().add(InlineKeyboardButton("🔙 بازگشت", callback_data="back_main"))
+            InlineKeyboardMarkup().add(InlineKeyboardButton("🔙 بازگشت", callback_data="back_main"))
         )
         bot.answer_callback_query(call.id)
         return
@@ -151,10 +168,9 @@ def callback_handler(call):
         if ch not in TOEFL_WORDS:
             bot.answer_callback_query(call.id, "این درس هنوز اضافه نشده.")
             return
-        bot.edit_message_text(
+        safe_edit(chat_id, msg_id,
             f"📘 {TOEFL_WORDS[ch]['title']} — یکی از لغات رو انتخاب کن:",
-            chat_id=chat_id, message_id=msg_id,
-            reply_markup=word_menu(ch, 0)
+            word_menu(ch, 0)
         )
         bot.answer_callback_query(call.id)
         return
@@ -173,7 +189,7 @@ def callback_handler(call):
             f"🤔 معنی لغت چیه؟ «🔑 دیدن معنی لغت» رو بزن.\n"
             f"📖 برای دیدن معنی جمله‌ها، «📖 دیدن معنی جمله‌ها» رو بزن."
         )
-        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, parse_mode='Markdown', reply_markup=word_menu(ch, idx))
+        safe_edit(chat_id, msg_id, text, word_menu(ch, idx), 'Markdown')
         bot.answer_callback_query(call.id)
         return
 
@@ -190,7 +206,7 @@ def callback_handler(call):
             f"2. {item['sentences'][1]}\n"
             f"3. {item['sentences'][2]}"
         )
-        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, parse_mode='Markdown', reply_markup=word_menu(ch, idx))
+        safe_edit(chat_id, msg_id, text, word_menu(ch, idx), 'Markdown')
         bot.answer_callback_query(call.id)
         return
 
@@ -205,7 +221,7 @@ def callback_handler(call):
             f"🔹 لغت: {item['word']}\n"
             f"📖 معنی جمله‌ها:\n{meaning}"
         )
-        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, reply_markup=word_menu(ch, idx))
+        safe_edit(chat_id, msg_id, text, word_menu(ch, idx))
         bot.answer_callback_query(call.id)
         return
 
