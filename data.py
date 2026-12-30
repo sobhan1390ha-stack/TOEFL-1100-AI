@@ -474,8 +474,7 @@ TOEFL_WORDS = {
     {"word": "cross", "meaning": "عبور کردن", "sentences": ["Cross the street.", "He crossed the road.", "The bridge crosses the river."]},
     {"word": "crowd", "meaning": "جمعیت", "sentences": ["The crowd is big.", "A crowd waited.", "He walked through the crowd."]},
     {"word": "crown", "meaning": "تاج", "sentences": ["The king wears a crown.", "The crown is gold.", "The crown is heavy."]}
-]},
-{    29: {"title": "Week 29", "words": [
+]},   29: {"title": "Week 29", "words": [
         {"word": "cruel", "meaning": "بی‌رحم", "sentences": ["Do not be cruel.", "The cruel man hurt the dog.", "That was cruel."]},
         {"word": "crush", "meaning": "له کردن", "sentences": ["Do not crush the box.", "The car crushed the can.", "He crushed the paper."]},
         {"word": "cry", "meaning": "گریه کردن", "sentences": ["The baby cries.", "Do not cry.", "She cried for help."]},
