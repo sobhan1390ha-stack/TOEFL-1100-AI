@@ -36,8 +36,7 @@ def ask_ai(question):
             "You are a helpful, knowledgeable, and friendly AI assistant. "
             "Always answer in Persian if the user writes in Persian, otherwise answer in English. "
             "IMPORTANT: Do NOT use Markdown formatting. "
-            "Do not use **, *, #, ---, |, or any other Markdown symbols. "
-            "Write plain text only, using simple line breaks and numbered lists like 1. 2. 3."
+            "Write plain text only, using simple line breaks and numbered lists."
         )
         payload = {
             "model": "openai/gpt-oss-120b",
@@ -57,27 +56,27 @@ def ask_ai(question):
         return "❌ خطا در ارتباط با هوش مصنوعی."
 
 # ==========================================================
-# 📚 لغات ۱۱۰۰ (درس ۱)
+# 📚 لغات ۱۱۰۰ (درس ۱ - نمونه با ۳ جمله)
 # ==========================================================
 TOEFL_WORDS = {
     1: {
         "title": "Week 1",
         "words": [
-            {"word": "voracious", "meaning": "سیری‌ناپذیر", "sentences": ["a voracious reader", "to have a voracious appetite"]},
-            {"word": "indiscriminate", "meaning": "بی‌رویه", "sentences": ["indiscriminate killing", "indiscriminate use of resources"]},
-            {"word": "eminent", "meaning": "برجسته", "sentences": ["an eminent architect", "an eminent scientist"]},
-            {"word": "steeped", "meaning": "غرق در", "sentences": ["steeped in schoolwork", "steeped in tradition"]},
-            {"word": "replete", "meaning": "سرشار", "sentences": ["literature replete with drama", "a house replete with books"]},
-            {"word": "abound", "meaning": "فراوان بودن", "sentences": ["Theories abound about the universe.", "Fish abound in this lake."]},
-            {"word": "technology", "meaning": "فناوری", "sentences": ["investment in science and technology", "modern technology"]},
-            {"word": "prognosticate", "meaning": "پیش‌بینی کردن", "sentences": ["prognosticate dark days ahead", "prognosticate the future"]},
-            {"word": "automaton", "meaning": "ربات", "sentences": ["replaced by an automaton", "a mechanical automaton"]},
-            {"word": "matron", "meaning": "خانم خانه‌دار", "sentences": ["a suburban matron", "the matron of the house"]},
-            {"word": "paradox", "meaning": "تناقض", "sentences": ["It is a paradox.", "the paradox of life"]},
-            {"word": "realm", "meaning": "قلمرو", "sentences": ["in the realm of literature", "the defense of the realm"]},
-            {"word": "annals", "meaning": "تاریخچه", "sentences": ["in the annals of history", "a historic day in the annals"]},
-            {"word": "compound", "meaning": "ترکیب", "sentences": ["a compound word", "a chemical compound"]},
-            {"word": "tinge", "meaning": "رگه", "sentences": ["a tinge of jealousy", "a tinge of pink"]}
+            {"word": "voracious", "meaning": "سیری‌ناپذیر", "sentences": ["a voracious reader", "to have a voracious appetite", "She is voracious for knowledge."]},
+            {"word": "indiscriminate", "meaning": "بی‌رویه", "sentences": ["indiscriminate killing", "indiscriminate use of resources", "His indiscriminate spending caused problems."]},
+            {"word": "eminent", "meaning": "برجسته", "sentences": ["an eminent architect", "an eminent scientist", "She is an eminent professor."]},
+            {"word": "steeped", "meaning": "غرق در", "sentences": ["steeped in schoolwork", "steeped in tradition", "The city is steeped in history."]},
+            {"word": "replete", "meaning": "سرشار", "sentences": ["literature replete with drama", "a house replete with books", "His speech was replete with jokes."]},
+            {"word": "abound", "meaning": "فراوان بودن", "sentences": ["Theories abound about the universe.", "Fish abound in this lake.", "Opportunities abound in this city."]},
+            {"word": "technology", "meaning": "فناوری", "sentences": ["investment in science and technology", "modern technology", "Technology changes our lives."]},
+            {"word": "prognosticate", "meaning": "پیش‌بینی کردن", "sentences": ["prognosticate dark days ahead", "prognosticate the future", "No one can prognosticate the weather."]},
+            {"word": "automaton", "meaning": "ربات", "sentences": ["replaced by an automaton", "a mechanical automaton", "He works like an automaton."]},
+            {"word": "matron", "meaning": "خانم خانه‌دار", "sentences": ["a suburban matron", "the matron of the house", "The matron cared for the children."]},
+            {"word": "paradox", "meaning": "تناقض", "sentences": ["It is a paradox.", "the paradox of life", "This is a strange paradox."]},
+            {"word": "realm", "meaning": "قلمرو", "sentences": ["in the realm of literature", "the defense of the realm", "This is beyond the realm of science."]},
+            {"word": "annals", "meaning": "تاریخچه", "sentences": ["in the annals of history", "a historic day in the annals", "His name is in the annals."]},
+            {"word": "compound", "meaning": "ترکیب", "sentences": ["a compound word", "a chemical compound", "The compound is complex."]},
+            {"word": "tinge", "meaning": "رگه", "sentences": ["a tinge of jealousy", "a tinge of pink", "There was a tinge of sadness in his voice."]}
         ]
     }
 }
@@ -108,6 +107,7 @@ def word_menu(ch, idx):
         InlineKeyboardButton(f"{idx+1}/{len(TOEFL_WORDS[ch]['words'])}", callback_data="noop"),
         InlineKeyboardButton("➡️ بعدی", callback_data=f"W_{ch}_{min(len(TOEFL_WORDS[ch]['words'])-1, idx+1)}")
     )
+    kb.add(InlineKeyboardButton("🔑 دیدن جواب", callback_data=f"A_{ch}_{idx}"))
     kb.add(InlineKeyboardButton("🔙 بازگشت", callback_data="toefl_menu"))
     return kb
 
@@ -143,7 +143,7 @@ def callback_handler(call):
             "📚 راهنما:\n\n"
             "۱️⃣ «لغات ۱۱۰۰»: لغات ضروری تافل رو یاد بگیر.\n"
             "۲️⃣ «پرسش از هوش مصنوعی»: هر سوالی داری بپرس.\n\n"
-            "مثال: «معنی voracious چیه؟» یا «گرامر present perfect رو توضیح بده»",
+            "در بخش لغات، اول خودت معنی رو حدس بزن. اگه نتونستی، «🔑 دیدن جواب» رو بزن.",
             chat_id=chat_id, message_id=msg_id, reply_markup=main_menu()
         )
         bot.answer_callback_query(call.id)
@@ -177,17 +177,37 @@ def callback_handler(call):
         bot.answer_callback_query(call.id)
         return
 
+    # نمایش لغت (فقط کلمه و جمله‌ها - بدون معنی)
     if data.startswith("W_"):
         parts = data.split("_")
         ch = int(parts[1])
         idx = int(parts[2])
         item = TOEFL_WORDS[ch]["words"][idx]
         text = (
-            f"🔹 لغت {idx+1} از {len(TOEFL_WORDS[ch]['words'])}: {item['word']}\n"
+            f"🔹 لغت {idx+1} از {len(TOEFL_WORDS[ch]['words'])}: {item['word']}\n\n"
+            f"📝 مثال‌ها:\n"
+            f"1. {item['sentences'][0]}\n"
+            f"2. {item['sentences'][1]}\n"
+            f"3. {item['sentences'][2]}\n\n"
+            f"🤔 معنی این لغت چیه؟ اگه نمی‌دونی، «🔑 دیدن جواب» رو بزن."
+        )
+        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, parse_mode='Markdown', reply_markup=word_menu(ch, idx))
+        bot.answer_callback_query(call.id)
+        return
+
+    # نمایش جواب (معنی)
+    if data.startswith("A_"):
+        parts = data.split("_")
+        ch = int(parts[1])
+        idx = int(parts[2])
+        item = TOEFL_WORDS[ch]["words"][idx]
+        text = (
+            f"🔹 لغت: {item['word']}\n"
             f"🇮🇷 معنی: {item['meaning']}\n\n"
             f"📝 مثال‌ها:\n"
             f"1. {item['sentences'][0]}\n"
-            f"2. {item['sentences'][1]}"
+            f"2. {item['sentences'][1]}\n"
+            f"3. {item['sentences'][2]}"
         )
         bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, parse_mode='Markdown', reply_markup=word_menu(ch, idx))
         bot.answer_callback_query(call.id)
@@ -202,7 +222,7 @@ def handle_ai(message):
     text = message.text.strip()
     thinking_msg = bot.reply_to(message, "🤔 در حال فکر کردن...")
     response = ask_ai(text)
-    bot.edit_message_text(response, chat_id=chat_id, message_id=thinking_msg.message_id, parse_mode='Markdown')
+    bot.edit_message_text(response, chat_id=chat_id, message_id=thinking_msg.message_id)
 
 if __name__ == "__main__":
     threading.Thread(target=run_flask).start()
