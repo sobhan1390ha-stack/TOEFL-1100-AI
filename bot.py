@@ -10,6 +10,9 @@ TOKEN = '9020437664:AAF37MU94jpjiwKhoNTZt2Wggmd3FOk87Io'
 # ⚠️ کلید Groq از Environment Variable خونده می‌شه (نه توی کد)
 GROQ_API_KEY = os.environ.get('GROQ_API_KEY')
 
+# 📚 خواندن لغات از data.py
+from data import TOEFL_WORDS
+
 bot = telebot.TeleBot(TOKEN)
 
 app = Flask(__name__)
@@ -54,33 +57,6 @@ def ask_ai(question):
         return "❌ متاسفانه الان نمی‌تونم جواب بدم."
     except Exception:
         return "❌ خطا در ارتباط با هوش مصنوعی."
-
-# ==========================================================
-# 📚 لغات ۱۱۰۰ (درس ۱ - نمونه)
-# ==========================================================
-TOEFL_WORDS = {
-    1: {
-        "title": "Week 1",
-        "words": [
-            {"word": "voracious", "meaning": "سیری‌ناپذیر", "sentences": ["a voracious reader", "to have a voracious appetite", "She is voracious for knowledge."]},
-            {"word": "indiscriminate", "meaning": "بی‌رویه", "sentences": ["indiscriminate killing", "indiscriminate use of resources", "His indiscriminate spending caused problems."]},
-            {"word": "eminent", "meaning": "برجسته", "sentences": ["an eminent architect", "an eminent scientist", "She is an eminent professor."]},
-            {"word": "steeped", "meaning": "غرق در", "sentences": ["steeped in schoolwork", "steeped in tradition", "The city is steeped in history."]},
-            {"word": "replete", "meaning": "سرشار", "sentences": ["literature replete with drama", "a house replete with books", "His speech was replete with jokes."]},
-            {"word": "abound", "meaning": "فراوان بودن", "sentences": ["Theories abound about the universe.", "Fish abound in this lake.", "Opportunities abound in this city."]},
-            {"word": "technology", "meaning": "فناوری", "sentences": ["investment in science and technology", "modern technology", "Technology changes our lives."]},
-            {"word": "prognosticate", "meaning": "پیش‌بینی کردن", "sentences": ["prognosticate dark days ahead", "prognosticate the future", "No one can prognosticate the weather."]},
-            {"word": "automaton", "meaning": "ربات", "sentences": ["replaced by an automaton", "a mechanical automaton", "He works like an automaton."]},
-            {"word": "matron", "meaning": "خانم خانه‌دار", "sentences": ["a suburban matron", "the matron of the house", "The matron cared for the children."]},
-            {"word": "paradox", "meaning": "تناقض", "sentences": ["It is a paradox.", "the paradox of life", "This is a strange paradox."]},
-            {"word": "realm", "meaning": "قلمرو", "sentences": ["in the realm of literature", "the defense of the realm", "This is beyond the realm of science."]},
-            {"word": "annals", "meaning": "تاریخچه", "sentences": ["in the annals of history", "a historic day in the annals", "His name is in the annals."]},
-            {"word": "compound", "meaning": "ترکیب", "sentences": ["a compound word", "a chemical compound", "The compound is complex."]},
-            {"word": "tinge", "meaning": "رگه", "sentences": ["a tinge of jealousy", "a tinge of pink", "There was a tinge of sadness in his voice."]}
-        ]
-    }
-    # درس‌های ۲ تا ۴۶ اینجا اضافه می‌شوند
-}
 
 # ==========================================================
 # 🎛 منوها
@@ -183,7 +159,6 @@ def callback_handler(call):
         bot.answer_callback_query(call.id)
         return
 
-    # نمایش لغت (بدون معنی)
     if data.startswith("W_"):
         parts = data.split("_")
         ch = int(parts[1])
@@ -202,7 +177,6 @@ def callback_handler(call):
         bot.answer_callback_query(call.id)
         return
 
-    # نمایش معنی لغت
     if data.startswith("A_"):
         parts = data.split("_")
         ch = int(parts[1])
@@ -220,7 +194,6 @@ def callback_handler(call):
         bot.answer_callback_query(call.id)
         return
 
-    # نمایش معنی جمله‌ها (از هوش مصنوعی)
     if data.startswith("S_"):
         parts = data.split("_")
         ch = int(parts[1])
