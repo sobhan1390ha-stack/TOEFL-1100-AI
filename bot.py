@@ -33,11 +33,11 @@ def ask_ai(question):
             "Content-Type": "application/json"
         }
         system_prompt = (
-    "You are a helpful, knowledgeable, and friendly AI assistant. "
-    "You can answer any question on any topic. "
-    "Always answer in Persian if the user writes in Persian, otherwise answer in English. "
-    "Provide clear, accurate, and well-structured answers. "
-    "Use examples when helpful."
+            "You are a helpful, knowledgeable, and friendly AI assistant. "
+            "You can answer any question on any topic. "
+            "Always answer in Persian if the user writes in Persian, otherwise answer in English. "
+            "Provide clear, accurate, and well-structured answers. "
+            "Use examples when helpful."
         )
         payload = {
             "model": "openai/gpt-oss-120b",
@@ -183,13 +183,13 @@ def callback_handler(call):
         idx = int(parts[2])
         item = TOEFL_WORDS[ch]["words"][idx]
         text = (
-            f"🔹 *لغت {idx+1} از {len(TOEFL_WORDS[ch]['words'])}:* *{item['word']}*\n"
+            f"🔹 لغت {idx+1} از {len(TOEFL_WORDS[ch]['words'])}: {item['word']}\n"
             f"🇮🇷 معنی: {item['meaning']}\n\n"
-            f"📝 *مثال‌ها:*\n"
+            f"📝 مثال‌ها:\n"
             f"1. {item['sentences'][0]}\n"
             f"2. {item['sentences'][1]}"
         )
-        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, parse_mode='Markdown', reply_markup=word_menu(ch, idx))
+        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, reply_markup=word_menu(ch, idx))
         bot.answer_callback_query(call.id)
         return
 
