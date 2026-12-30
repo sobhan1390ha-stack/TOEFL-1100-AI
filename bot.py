@@ -33,13 +33,14 @@ def ask_ai(question):
             "Content-Type": "application/json"
         }
         system_prompt = (
-            "You are an expert English teacher and TOEFL tutor with 20 years of experience. "
-            "Always answer in Persian if the user writes in Persian, otherwise answer in English. "
-            "Provide clear, educational, and friendly explanations. "
-            "Use examples when helpful. Keep answers well-structured."
+    "You are a helpful, knowledgeable, and friendly AI assistant. "
+    "You can answer any question on any topic. "
+    "Always answer in Persian if the user writes in Persian, otherwise answer in English. "
+    "Provide clear, accurate, and well-structured answers. "
+    "Use examples when helpful."
         )
         payload = {
-            "model": "llama-3.3-70b-versatile",
+            "model": "openai/gpt-oss-120b",
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": question}
