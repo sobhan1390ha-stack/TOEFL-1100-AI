@@ -56,7 +56,7 @@ def ask_ai(question):
         return "❌ خطا در ارتباط با هوش مصنوعی."
 
 # ==========================================================
-# 📚 لغات ۱۱۰۰ (درس ۱ - نمونه با ۳ جمله)
+# 📚 لغات ۱۱۰۰ (درس ۱ - نمونه)
 # ==========================================================
 TOEFL_WORDS = {
     1: {
@@ -79,6 +79,7 @@ TOEFL_WORDS = {
             {"word": "tinge", "meaning": "رگه", "sentences": ["a tinge of jealousy", "a tinge of pink", "There was a tinge of sadness in his voice."]}
         ]
     }
+    # درس‌های ۲ تا ۴۶ اینجا اضافه می‌شوند
 }
 
 # ==========================================================
@@ -177,7 +178,7 @@ def callback_handler(call):
         bot.answer_callback_query(call.id)
         return
 
-    # نمایش لغت (فقط کلمه و جمله‌ها - بدون معنی)
+    # نمایش لغت (بدون معنی)
     if data.startswith("W_"):
         parts = data.split("_")
         ch = int(parts[1])
