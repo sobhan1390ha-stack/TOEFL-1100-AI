@@ -34,10 +34,10 @@ def ask_ai(question):
         }
         system_prompt = (
             "You are a helpful, knowledgeable, and friendly AI assistant. "
-            "You can answer any question on any topic. "
             "Always answer in Persian if the user writes in Persian, otherwise answer in English. "
-            "Provide clear, accurate, and well-structured answers. "
-            "Use examples when helpful."
+            "IMPORTANT: Do NOT use Markdown formatting. "
+            "Do not use **, *, #, ---, |, or any other Markdown symbols. "
+            "Write plain text only, using simple line breaks and numbered lists like 1. 2. 3."
         )
         payload = {
             "model": "openai/gpt-oss-120b",
@@ -141,7 +141,7 @@ def callback_handler(call):
     if data == "help_msg":
         bot.edit_message_text(
             "📚 راهنما:\n\n"
-            "۱️⃣ «لغات ۱۱۰۰»: لغات ضروری تافل رو یاد بگیر.\n"
+            "۱️⃣ «لغات 1100»: لغات ضروری تافل رو یاد بگیر.\n"
             "۲️⃣ «پرسش از هوش مصنوعی»: هر سوالی داری بپرس.\n\n"
             "مثال: «معنی voracious چیه؟» یا «گرامر present perfect رو توضیح بده»",
             chat_id=chat_id, message_id=msg_id, reply_markup=main_menu()
