@@ -108,7 +108,10 @@ def word_menu(ch, idx):
         InlineKeyboardButton(f"{idx+1}/{len(TOEFL_WORDS[ch]['words'])}", callback_data="noop"),
         InlineKeyboardButton("➡️ بعدی", callback_data=f"W_{ch}_{min(len(TOEFL_WORDS[ch]['words'])-1, idx+1)}")
     )
-    kb.add(InlineKeyboardButton("🔑 دیدن جواب", callback_data=f"A_{ch}_{idx}"))
+    kb.add(
+        InlineKeyboardButton("🔑 دیدن معنی لغت", callback_data=f"A_{ch}_{idx}"),
+        InlineKeyboardButton("📖 دیدن معنی جمله‌ها", callback_data=f"S_{ch}_{idx}")
+    )
     kb.add(InlineKeyboardButton("🔙 بازگشت", callback_data="toefl_menu"))
     return kb
 
@@ -144,7 +147,9 @@ def callback_handler(call):
             "📚 راهنما:\n\n"
             "۱️⃣ «لغات ۱۱۰۰»: لغات ضروری تافل رو یاد بگیر.\n"
             "۲️⃣ «پرسش از هوش مصنوعی»: هر سوالی داری بپرس.\n\n"
-            "در بخش لغات، اول خودت معنی رو حدس بزن. اگه نتونستی، «🔑 دیدن جواب» رو بزن.",
+            "در بخش لغات:\n"
+            "• «🔑 دیدن معنی لغت»: معنی فارسی لغت رو نشون می‌ده.\n"
+            "• «📖 دیدن معنی جمله‌ها»: ترجمه فارسی ۳ جمله رو نشون می‌ده.",
             chat_id=chat_id, message_id=msg_id, reply_markup=main_menu()
         )
         bot.answer_callback_query(call.id)
@@ -190,13 +195,14 @@ def callback_handler(call):
             f"1. {item['sentences'][0]}\n"
             f"2. {item['sentences'][1]}\n"
             f"3. {item['sentences'][2]}\n\n"
-            f"🤔 معنی این لغت چیه؟ اگه نمی‌دونی، «🔑 دیدن جواب» رو بزن."
+            f"🤔 معنی لغت چیه؟ «🔑 دیدن معنی لغت» رو بزن.\n"
+            f"📖 برای دیدن معنی جمله‌ها، «📖 دیدن معنی جمله‌ها» رو بزن."
         )
         bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, parse_mode='Markdown', reply_markup=word_menu(ch, idx))
         bot.answer_callback_query(call.id)
         return
 
-    # نمایش جواب (معنی)
+    # نمایش معنی لغت
     if data.startswith("A_"):
         parts = data.split("_")
         ch = int(parts[1])
@@ -211,6 +217,22 @@ def callback_handler(call):
             f"3. {item['sentences'][2]}"
         )
         bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, parse_mode='Markdown', reply_markup=word_menu(ch, idx))
+        bot.answer_callback_query(call.id)
+        return
+
+    # نمایش معنی جمله‌ها (از هوش مصنوعی)
+    if data.startswith("S_"):
+        parts = data.split("_")
+        ch = int(parts[1])
+        idx = int(parts[2])
+        item = TOEFL_WORDS[ch]["words"][idx]
+        q = f"Translate these three English sentences into Persian (فارسی): {item['sentences'][0]} | {item['sentences'][1]} | {item['sentences'][2]}"
+        meaning = ask_ai(q)
+        text = (
+            f"🔹 لغت: {item['word']}\n"
+            f"📖 معنی جمله‌ها:\n{meaning}"
+        )
+        bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id, reply_markup=word_menu(ch, idx))
         bot.answer_callback_query(call.id)
         return
 
